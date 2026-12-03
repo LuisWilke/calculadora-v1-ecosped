@@ -1,0 +1,9 @@
+{
+  "name": "calculadora-v1-ecosped",
+  "version": "1.0.0",
+  "description": "Calcula o fator V1 do EcoSped.ini para ajustar o inventário do SPED ao valor da contabilidade.",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora V1 EcoSped</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">EcoSped.ini · [EMPRESA]</p>
+    <h1>Calculadora V1 EcoSped</h1>
+    <p class="lede">Informe o inventário que o SPED gerou e o valor que a contabilidade precisa. A página calcula o V1 para colocar no arquivo EcoSped.ini.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="h-valores">
+    <h2 id="h-valores">Valores</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="gerado">Inventário gerado pelo SPED</label>
+        <span class="hint">Valor que saiu com V1=1 e VQ=1</span>
+        <div class="input-wrap" id="w-gerado"><span class="prefix">R$</span><input type="text" id="gerado" inputmode="decimal" autocomplete="off" value="19.630.017,68"></div>
+      </div>
+      <div class="field">
+        <label for="contab">Valor da contabilidade</label>
+        <span class="hint">Valor que o inventário deve ter</span>
+        <div class="input-wrap" id="w-contab"><span class="prefix">R$</span><input type="text" id="contab" inputmode="decimal" autocomplete="off" value="1.051.794,86"></div>
+      </div>
+    </div>
+    <details>
+      <summary>Mais opções</summary>
+      <div class="fields">
+        <div class="field">
+          <label for="v1atual">V1 que estava no INI ao gerar</label>
+          <span class="hint">Deixe vazio se estava V1=1</span>
+          <div class="input-wrap" id="w-v1atual"><input type="text" id="v1atual" class="plain" inputmode="decimal" autocomplete="off" placeholder="1"></div>
+        </div>
+        <div class="field">
+          <label for="rotulo">Identificação</label>
+          <span class="hint">Empresa e mês, para achar no histórico</span>
+          <div class="input-wrap"><input type="text" id="rotulo" class="plain" autocomplete="off" placeholder="Ex.: Empresa X, 11/2026"></div>
+        </div>
+      </div>
+    </details>
+    <p class="hint">Os campos já vêm com os valores do último ajuste. Troque pelos valores da empresa que você está corrigindo. Aceita 19.630.017,68 ou 19630017,68.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-result" aria-live="polite">
+    <div class="result-head">
+      <h2 id="h-result">Valor de V1 para o INI</h2>
+      <span class="pill" id="status" hidden></span>
+    </div>
+    <p class="msg" id="msg">Informe os dois valores para calcular.</p>
+    <div id="out" class="out" hidden>
+      <div class="v1line" id="v1line"></div>
+      <div class="actions">
+        <button type="button" id="copyVal">Copiar valor</button>
+        <button type="button" class="secondary" id="copyBlock">Copiar bloco [EMPRESA]</button>
+        <button type="button" class="secondary" id="saveHist">Salvar no histórico</button>
+      </div>
+      <pre class="ini"><code id="iniBlock"></code></pre>
+      <dl class="check">
+        <dt>Inventário gerado pelo SPED</dt><dd id="ck-gen"></dd>
+        <dt>Resultado esperado com esse V1</dt><dd id="ck-res"></dd>
+        <dt>Valor da contabilidade</dt><dd id="ck-tgt"></dd>
+        <div class="diff"><dt>Diferença</dt><dd id="ck-diff"></dd></div>
+      </dl>
+      <p class="note" id="note"></p>
+    </div>
+  </section>
+
+  <section class="plain" aria-labelledby="h-steps">
+    <h2 id="h-steps">Passo a passo</h2>
+    <ol class="steps">
+      <li>No EcoSped.ini, deixe <code class="inline">V1=1</code> e <code class="inline">VQ=1</code> na seção <code class="inline">[EMPRESA]</code>.</li>
+      <li>Salve o arquivo, reinicie o Ecosped, gere o SPED e anote o valor do inventário.</li>
+      <li>Informe aqui esse valor e o valor da contabilidade.</li>
+      <li>Copie o valor de V1, troque o X da linha <code class="inline">V1=X</code> no INI, salve e reinicie o Ecosped.</li>
+      <li>Gere o SPED de novo e confira se o inventário saiu igual ao da contabilidade.</li>
+    </ol>
+    <p class="hint">Use sempre todos os dígitos do V1 e a vírgula como separador decimal, como no manual.</p>
+  </section>
+
+  <section class="plain" aria-labelledby="h-hist">
+    <div class="hist-head">
+      <h2 id="h-hist">Histórico neste navegador</h2>
+      <button type="button" class="link" id="clearHist" hidden>Limpar tudo</button>
+    </div>
+    <ul class="hist" id="histList"></ul>
+    <p class="hint" id="histEmpty">Os cálculos salvos aparecem aqui e ficam só neste navegador.</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
